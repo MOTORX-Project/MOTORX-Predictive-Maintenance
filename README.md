@@ -122,5 +122,5 @@ The repository is pre-structured for seamless transition from **Project 1** into
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by the MOTORX Graduation Project Team • 2026</sub>
+  <sub>Built with ❤️ by the MOTORX Graduation Project Team • 2027</sub>
 </div>
