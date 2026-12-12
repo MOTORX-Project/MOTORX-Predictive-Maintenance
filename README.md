@@ -6,13 +6,13 @@
 [![Language](https://img.shields.io/badge/Firmware-C%2B%2B%20%2F%20Arduino-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](#)
 [![AI](https://img.shields.io/badge/Machine%20Learning-Python%20%7C%20XGBoost%20%7C%20RF-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Dataset](https://img.shields.io/badge/Dataset-4%2C071%20Samples-2EA44F?style=for-the-badge)](#)
-[![Status](https://img.shields.io/badge/Phase%201-Completed%20%E2%9C%94-success?style=for-the-badge)](#)
-[![Roadmap](https://img.shields.io/badge/Phase%202-Cloud%20%26%20Mobile%20Ready-blueviolet?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/Project%201-Data%20Collection%20Completed%20%E2%9C%94-success?style=for-the-badge)](#)
+[![Roadmap](https://img.shields.io/badge/Project%202-AI%2C%20Cloud%20%26%20Mobile%20Ready-blueviolet?style=for-the-badge)](#)
 
 **An Edge-to-Cloud IoT & Machine Learning Predictive Maintenance Framework for Small & Home Appliance Induction Motors**  
 *Department of Communications and Electronics Engineering — Mansoura College Academy (2026)*
 
-[System Architecture](#-system-architecture) • [Hardware & Sensors](#-hardware--pin-configuration) • [6 Fault States](#-operational-states--fault-logic) • [Dataset](#-dataset-overview) • [Phase 2 Roadmap](#-phase-2-deployment-roadmap)
+[System Architecture](#-system-architecture) • [Hardware & Sensors](#-hardware--pin-configuration) • [6 Fault States](#-operational-states--fault-logic) • [Dataset](#-dataset-overview) • [Project 2 Roadmap](#-project-2-deployment-roadmap)
 
 </div>
 
@@ -22,19 +22,19 @@
 
 **MOTORX** is a non-invasive, real-time predictive maintenance system designed to monitor induction motors used in critical household and light-industrial appliances (fans, washing machines, refrigerators, and water pumps). 
 
-Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuously captures **Vibration, AC Current, Rotational Speed (RPM), and Surface Temperature** at the edge using an **ESP32**, computes real-time statistical features (**RMS, Mean, StdDev**), estimates **Motor Health Score (0–100%)** and **Remaining Useful Life (RUL)**, and streams labeled telemetry to train high-accuracy machine learning fault classifiers.
+Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuously captures **Vibration, AC Current, Rotational Speed (RPM), and Surface Temperature** at the edge using an **ESP32**, computes real-time statistical features (**RMS, Mean, StdDev**), estimates **Motor Health Score (0–100%)** and **Remaining Useful Life (RUL)**, and logs a curated, balanced dataset (`4,071` records) to train high-accuracy machine learning fault classifiers in **Project 2**.
 
 ---
 
 ## 🏗️ System Architecture
 
-The end-to-end architecture bridges **Phase 1 (Edge Sensing, Signal Processing & Dataset Engineering)** with **Phase 2 (Cloud AI Inference, Web Dashboard & Mobile Alerts)**:
+The end-to-end architecture bridges **Project 1 (Edge Sensing, Signal Processing & Dataset Collection)** with **Project 2 (AI Model Training, Cloud Inference, Web Dashboard & Mobile Alerts)**:
 
 <div align="center">
   <img src="docs/system_architecture.png" alt="MOTORX 4-Layer System Architecture" width="95%"/>
 </div>
 
-### 🔨 6-Stage Hardware & Data Engineering Workflow
+### 🔨 6-Stage Hardware & Data Collection Workflow (`Project 1`)
 <div align="center">
   <img src="docs/hardware_stages.png" alt="MOTORX 6-Stage Development Workflow" width="95%"/>
 </div>
@@ -74,14 +74,14 @@ MOTORX classifies motor behavior into **6 distinct operational states** protecte
 
 ## 📊 Dataset Overview (`motorx_dataset_final.csv`)
 
-A curated, balanced multi-sensor dataset of **4,071 synchronized records** was collected directly from the physical induction motor testbed across all six operational classes.
+A curated, balanced multi-sensor dataset of **4,071 synchronized records** was collected directly from the physical induction motor testbed across all six operational classes as the final milestone of **Project 1**.
 
 <details>
 <summary><b>🔍 Click to expand the 14 Dataset Columns & AI Feature Vector</b></summary>
 
 <br/>
 
-* **8 Machine Learning Input Features ($\mathbf{x}$):**
+- **8 Machine Learning Input Features ($\mathbf{x}$):**
   1. `VibrationRMS` — Root Mean Square of 3-axis acceleration magnitude (150 samples/sec)
   2. `VibrationMean` — Mean acceleration magnitude
   3. `VibrationStdDev` — Standard deviation of vibration (primary unbalance indicator)
@@ -90,34 +90,34 @@ A curated, balanced multi-sensor dataset of **4,071 synchronized records** was c
   6. `CurrentStdDev` — Current waveform dispersion
   7. `RPM` — Exponentially smoothed optical shaft speed ($\alpha = 0.3$)
   8. `Temperature` — Motor casing temperature (°C)
-* **6 Target & Diagnostic Labels:**
-  * `Fault` (`NORMAL`, `UNBALANCE`, `OVERCURRENT`, `OVERHEAT`, `STALL`, `STOPPED`)
-  * `Status` (`NORMAL`, `WARNING`, `FAULT`)
-  * `Health` (0–100% smoothed stress-penalized score)
-  * `RUL` (Estimated Remaining Useful Life in hours)
-  * `Maintenance` & `Timestamp`
+- **6 Target & Diagnostic Labels:**
+  - `Fault` (`NORMAL`, `UNBALANCE`, `OVERCURRENT`, `OVERHEAT`, `STALL`, `STOPPED`)
+  - `Status` (`NORMAL`, `WARNING`, `FAULT`)
+  - `Health` (0–100% smoothed stress-penalized score)
+  - `RUL` (Estimated Remaining Useful Life in hours)
+  - `Maintenance` & `Timestamp`
 
 </details>
 
 ---
 
-## 🚀 Phase 2 Deployment Roadmap
+## 🚀 Project 2 Deployment Roadmap
 
-The repository is pre-structured for seamless transition into **Phase 2 (Full Cloud & Software Deployment)**:
+The repository is pre-structured for seamless transition from **Project 1** into **Project 2 (AI Training, Cloud & Software Deployment)**:
 
-- [x] **Phase 1 — Hardware & Edge Firmware:** 4-sensor testbed, zero-drift calibration, health/RUL engine, and OLED/LED/Buzzer HMI.
-- [x] **Phase 1 — Dataset Engineering:** Collection, cleaning, and balancing of `motorx_dataset_final.csv` (4,071 records).
-- [x] **Phase 1 — AI Benchmarking:** Baseline evaluation on AI4I 2020 and custom MOTORX data using **Decision Tree, Random Forest, and XGBoost**.
-- [ ] **Phase 2 — Wi-Fi Telemetry & REST API (`04_Backend_API`):** Upgrade ESP32 logging from USB Serial to HTTP/MQTT JSON streaming into a **FastAPI** backend.
-- [ ] **Phase 2 — Live AI Inference & Database:** Deploy trained **XGBoost / Random Forest** pipeline on cloud server with time-series database logging.
-- [ ] **Phase 2 — Web Dashboard & Mobile App (`05_Web_and_Mobile_App`):** Real-time gauges, historical fault charts, and push notifications for remote monitoring.
+- [x] **Project 1 — Hardware & Edge Firmware:** 4-sensor testbed, zero-drift calibration, health/RUL engine, and OLED/LED/Buzzer HMI.
+- [x] **Project 1 — Data Collection & Dataset Compilation:** Experimental fault injection, cleaning, and balancing of `motorx_dataset_final.csv` (4,071 records).
+- [ ] **Project 2 — Machine Learning Model Training (`03_AI_Models`):** Train, tune, and evaluate supervised classifiers (**Decision Tree, Random Forest, XGBoost**) on `motorx_dataset_final.csv`.
+- [ ] **Project 2 — Wi-Fi Telemetry & REST API (`04_Backend_API`):** Upgrade ESP32 logging from USB Serial to HTTP/MQTT JSON streaming into a **FastAPI** backend.
+- [ ] **Project 2 — Live AI Inference & Database:** Deploy trained **XGBoost / Random Forest** pipeline on cloud server with time-series database logging.
+- [ ] **Project 2 — Web Dashboard & Mobile App (`05_Web_and_Mobile_App`):** Real-time gauges, historical fault charts, and push notifications for remote monitoring.
 
 ---
 
 ## 👥 Project Team & Supervision
 
-* **Institution:** Mansoura College Academy — Department of Communications & Electronics Engineering
-* **Tracks:** Hardware & Embedded Systems • AI & Data Science • IoT, Backend & Mobile Software
+- **Institution:** Mansoura College Academy — Department of Communications & Electronics Engineering
+- **Tracks:** Hardware & Embedded Systems • Data Collection & AI • IoT, Backend & Mobile Software
 
 ---
 
