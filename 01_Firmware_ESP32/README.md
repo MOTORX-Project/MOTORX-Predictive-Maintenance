@@ -6,7 +6,7 @@
 
 [![Wokwi Simulation](https://img.shields.io/badge/Interactive%20Simulation-Run%20on%20Wokwi-2EA44F?style=for-the-badge&logo=espressif&logoColor=white)](https://wokwi.com/projects/483291166415935489)
 [![Microcontroller](https://img.shields.io/badge/MCU-ESP32--WROOM--32-00979D?style=for-the-badge&logo=espressif&logoColor=white)](#2-circuit-schematic--pin-mapping)
-[![Firmware](https://img.shields.io/badge/Language-C%2B%2B%20%2F%20Arduino-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](#5-real-time-edge-processing-pipeline)
+[![Firmware Code](https://img.shields.io/badge/Firmware%20Code-Code%20(Project%201).ino-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](Code%20(Project%201).ino)
 
 </div>
 
@@ -114,6 +114,8 @@ MOTORX evaluates motor health every **1.0 second** using a hierarchical diagnost
 ---
 
 ## 5. Real-Time Edge Processing Pipeline
+
+> 💻 **Source Code:** [**View `Code (Project 1).ino` (ESP32 C++ Firmware)**](Code%20(Project%201).ino)
 
 1. **Startup Auto-Calibration:** Acquires 500 ADC readings at boot to establish the exact zero-current midpoint voltage ($V_{\text{zero}}$), eliminating ACS712 thermal offset drift.
 2. **Time-Domain Feature Extraction:** Computes **Root Mean Square (RMS)**, **Arithmetic Mean**, and **Standard Deviation (Std)** over each 1.0-second window for both triaxial vibration magnitude and AC current.
