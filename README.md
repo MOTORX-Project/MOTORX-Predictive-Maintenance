@@ -25,6 +25,21 @@
 Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuously captures **Vibration, AC Current, Rotational Speed (RPM), and Surface Temperature** at the edge using an **ESP32**, computes real-time statistical features (**RMS, Mean, StdDev**), estimates **Motor Health Score (0–100%)** and **Remaining Useful Life (RUL)**, and logs a curated, balanced dataset (`4,071` records) to train high-accuracy machine learning fault classifiers in **Project 2**.
 
 ---
+## 🎥 Project 1 Physical Prototype & Live Demo
+
+<div align="center">
+  <img src="docs/Photos%20of%20project1/MOTORX_project1.jpeg" alt="MOTORX Physical Induction Motor Testbed" width="65%"/>
+  <br/>
+  <sub><b>Figure 1:</b> Assembled MOTORX induction motor testbed with non-invasive vibration, current, temperature, and optical speed sensors.</sub>
+</div>
+
+<br/>
+
+### ▶️ Live Hardware Operation Video
+
+https://github.com/MOTORX-Project/MOTORX-Predictive-Maintenance/raw/main/docs/Video%20Project%201/video%20of%20project%201.mp4
+
+---
 
 ## 🏗️ System Architecture
 
