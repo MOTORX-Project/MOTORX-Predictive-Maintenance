@@ -113,15 +113,18 @@ The repository is pre-structured for seamless transition from **Project 1** into
 - [ ] **Project 2 — Web Dashboard & Mobile App (`05_Web_and_Mobile_App`):** Real-time gauges, historical fault charts, and push notifications for remote monitoring.
 
 ---
-
 ## 👥 Project Team & Supervision
 
 - **Institution:** Mansoura College Academy — Department of Communications & Electronics Engineering
 - **Tracks:** Hardware & Embedded Systems • Data Collection & AI • IoT, Backend & Mobile Software
 
 ### 🎓 Academic Supervision
-- **Supervisors:** Dr. Waleed Gaballah • Dr. Mai Shawkat
-- **Teaching Assistant:** Eng. Amira Mahmoud
+
+| Role | Name |
+| :--- | :--- |
+| **Project Supervisor** | **Dr. Waleed Gaballah** |
+| **Project Supervisor** | **Dr. Mai Shawkat** |
+| **Teaching Assistant** | **Eng. Amira Mahmoud** |
 
 ### 👨‍💻 Project Team Members
 
