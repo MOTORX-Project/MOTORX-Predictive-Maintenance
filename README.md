@@ -28,7 +28,7 @@ Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuo
 ## 🎥 Project 1 Physical Prototype & Live Demo
 
 <div align="center">
-  <img src="docs/Photos%20of%20project1/MOTORX_project1.jpeg" alt="MOTORX Physical Induction Motor Testbed" width="65%"/>
+  <img src="docs/Photos of project1/MOTORX_project1.png" alt="MOTORX Physical Induction Motor Testbed" width="65%"/>
   <br/>
   <sub><b>Figure 1:</b> Assembled MOTORX induction motor testbed with non-invasive vibration, current, temperature, and optical speed sensors.</sub>
 </div>
