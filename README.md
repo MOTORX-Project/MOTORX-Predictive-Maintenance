@@ -30,14 +30,16 @@ Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuo
 <div align="center">
   <img src="docs/Photos of project1/MOTORX_project1.png" alt="MOTORX Physical Induction Motor Testbed" width="65%"/>
   <br/>
-  <sub><b>Figure 1:</b> Assembled MOTORX induction motor testbed with non-invasive vibration, current, temperature, and optical speed sensors.</sub>
+  <sub><b>Figure 1:</b> Assembled MOTORX induction motor.</sub>
 </div>
 
 <br/>
 
 ### ▶️ Live Hardware Operation Video
 
-https://github.com/MOTORX-Project/MOTORX-Predictive-Maintenance/raw/main/docs/Video%20Project%201/video%20of%20project%201.mp4
+
+
+
 
 ---
 
