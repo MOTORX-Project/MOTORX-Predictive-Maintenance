@@ -54,22 +54,32 @@ The physical prototype was mounted on a dedicated wooden induction-motor testbed
 
 ### A. System Boot, Controller & Non-Invasive Sensors
 
-| System Boot (`MOTORX Starting...`) | ESP32 Controller | ADXL345 Vibration Sensor |
-| :---: | :---: | :---: |
-| <img src="hardware_prototype/system_boot_oled.jpg" width="260"/> | <img src="hardware_prototype/mcu_esp32_controller.jpg" width="260"/> | <img src="hardware_prototype/sensor_adxl345_vibration.jpg" width="260"/> |
-| *Immediate splash screen & LED self-test on power-up* | *ESP32-WROOM-32 main processing unit* | *Mounted directly on motor housing* |
+| System Boot (`MOTORX Starting...`) | ESP32 Main Controller |
+| :---: | :---: |
+| <img src="hardware_prototype/system_boot_oled.jpg" width="100%"/> | <img src="hardware_prototype/mcu_esp32_controller.jpg" width="100%"/> |
+| *Immediate splash screen & LED self-test on power-up* | *ESP32-WROOM-32 main processing unit* |
 
-| ACS712 Current Sensor | DS18B20 Temperature Probe | IR Optical Tachometer |
-| :---: | :---: | :---: |
-| <img src="hardware_prototype/sensor_acs712_current.jpg" width="260"/> | <img src="hardware_prototype/sensor_ds18b20_temp.jpg" width="260"/> | <img src="hardware_prototype/sensor_ir_rpm.jpg" width="260"/> |
-| *In-series AC phase current sensing* | *Thermal contact on motor casing* | *Aligned with reflective tape on fan blade* |
+| ADXL345 Vibration Sensor | ACS712 Current Sensor |
+| :---: | :---: |
+| <img src="hardware_prototype/sensor_adxl345_vibration.jpg" width="100%"/> | <img src="hardware_prototype/sensor_acs712_current.jpg" width="100%"/> |
+| *Mounted directly on motor housing* | *In-series AC phase current sensing* |
+
+| DS18B20 Temperature Probe | IR Optical Tachometer |
+| :---: | :---: |
+| <img src="hardware_prototype/sensor_ds18b20_temp.jpg" width="100%"/> | <img src="hardware_prototype/sensor_ir_rpm.jpg" width="100%"/> |
+| *Thermal contact on motor casing* | *Aligned with reflective tape on fan blade* |
 
 ### B. Local Human-Machine Interface (HMI)
 
-| SSD1306 OLED Display | Status LED Indicators | Acoustic Buzzer | Current-Limiting Resistors |
-| :---: | :---: | :---: | :---: |
-| <img src="hardware_prototype/hmi_oled_display.jpg" width="210"/> | <img src="hardware_prototype/hmi_led_indicators.jpg" width="210"/> | <img src="hardware_prototype/hmi_buzzer.jpg" width="210"/> | <img src="hardware_prototype/hmi_resistors.jpg" width="210"/> |
-| *Real-time telemetry screen* | *Green / Yellow / Red LEDs* | *2 kHz fault alarm* | *220Ω protection network* |
+| SSD1306 OLED Display | Status LED Indicators |
+| :---: | :---: |
+| <img src="hardware_prototype/hmi_oled_display.jpg" width="100%"/> | <img src="hardware_prototype/hmi_led_indicators.jpg" width="100%"/> |
+| *Real-time telemetry screen* | *Green / Yellow / Red LEDs* |
+
+| Acoustic Buzzer | Current-Limiting Resistors |
+| :---: | :---: |
+| <img src="hardware_prototype/hmi_buzzer.jpg" width="100%"/> | <img src="hardware_prototype/hmi_resistors.jpg" width="100%"/> |
+| *2 kHz fault alarm* | *220Ω protection network* |
 
 ---
 
@@ -96,20 +106,25 @@ MOTORX evaluates motor health every **1.0 second** using a hierarchical diagnost
 
 | Mechanical Unbalance Setup | Thermal Overheat Setup |
 | :---: | :---: |
-| <img src="fault_states/fault_injection_unbalance.jpg" width="320"/> | <img src="fault_states/fault_injection_overheat.jpg" width="320"/> |
+| <img src="fault_states/fault_injection_unbalance.jpg" width="100%"/> | <img src="fault_states/fault_injection_overheat.jpg" width="100%"/> |
 | *Asymmetric bolt & nut mass mounted on rotor blade* | *Controlled thermal stress applied to motor casing* |
 
 ### Live OLED Telemetry & LED Validation Across States
 
-| `STOPPED` State (Power Off) | `NORMAL` State (`Health: 100%`) | `WARNING` State (`Health: 25%`) |
-| :---: | :---: | :---: |
-| <img src="fault_states/state_stopped_oled.jpg" width="260"/> | <img src="fault_states/state_normal_oled.jpg" width="260"/> | <img src="fault_states/state_warning_oled.jpg" width="260"/> |
-| *Green LED ON • Zero RPM & idle current* | *Green LED ON • Nominal parameters* | *Yellow LED ON • Early degradation alert* |
+| `STOPPED` State (Power Off) | `NORMAL` State (`Health: 100%`) |
+| :---: | :---: |
+| <img src="fault_states/state_stopped_oled.jpg" width="100%"/> | <img src="fault_states/state_normal_oled.jpg" width="100%"/> |
+| *Green LED ON • Zero RPM & idle current* | *Green LED ON • Nominal parameters* |
 
-| `UNBALANCE` Fault (`VIB: 16.07`) | `OVERCURRENT` Fault (`CUR: 1.35 A`) | `OVERHEAT` Fault (`TEMP: 73.62 °C`) |
-| :---: | :---: | :---: |
-| <img src="fault_states/state_unbalance_oled.jpg" width="260"/> | <img src="fault_states/state_overcurrent_oled.jpg" width="260"/> | <img src="fault_states/state_overheat_oled.jpg" width="260"/> |
-| *Red LED ON • High vibration dispersion* | *Red LED ON • Excessive phase current draw* | *Red LED ON • Critical casing temperature* |
+| `WARNING` State (`Health: 25%`) | `UNBALANCE` Fault (`VIB: 16.07`) |
+| :---: | :---: |
+| <img src="fault_states/state_warning_oled.jpg" width="100%"/> | <img src="fault_states/state_unbalance_oled.jpg" width="100%"/> |
+| *Yellow LED ON • Early degradation alert* | *Red LED ON • High vibration dispersion* |
+
+| `OVERCURRENT` Fault (`CUR: 1.35 A`) | `OVERHEAT` Fault (`TEMP: 73.62 °C`) |
+| :---: | :---: |
+| <img src="fault_states/state_overcurrent_oled.jpg" width="100%"/> | <img src="fault_states/state_overheat_oled.jpg" width="100%"/> |
+| *Red LED ON • Excessive phase current draw* | *Red LED ON • Critical casing temperature* |
 
 ---
 
