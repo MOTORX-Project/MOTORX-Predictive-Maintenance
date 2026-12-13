@@ -52,17 +52,17 @@ The electrical schematic below illustrates the dual-bus I2C architecture (separa
 
 The physical prototype was mounted on a dedicated wooden induction-motor testbed without modifying internal motor windings:
 
-### A. Core Controller & Non-Invasive Sensors
+### A. System Boot, Controller & Non-Invasive Sensors
 
-| ESP32 Controller | ADXL345 Vibration Sensor | ACS712 Current Sensor |
+| System Boot (`MOTORX Starting...`) | ESP32 Controller | ADXL345 Vibration Sensor |
 | :---: | :---: | :---: |
-| <img src="hardware_prototype/mcu_esp32_controller.jpg" width="260"/> | <img src="hardware_prototype/sensor_adxl345_vibration.jpg" width="260"/> | <img src="hardware_prototype/sensor_acs712_current.jpg" width="260"/> |
-| *ESP32-WROOM-32 main processing unit* | *Mounted directly on motor housing* | *In-series AC phase current sensing* |
+| <img src="hardware_prototype/system_boot_oled.jpg" width="260"/> | <img src="hardware_prototype/mcu_esp32_controller.jpg" width="260"/> | <img src="hardware_prototype/sensor_adxl345_vibration.jpg" width="260"/> |
+| *Immediate splash screen & LED self-test on power-up* | *ESP32-WROOM-32 main processing unit* | *Mounted directly on motor housing* |
 
-| DS18B20 Temperature Probe | IR Optical Tachometer |
-| :---: | :---: |
-| <img src="hardware_prototype/sensor_ds18b20_temp.jpg" width="280"/> | <img src="hardware_prototype/sensor_ir_rpm.jpg" width="280"/> |
-| *Thermal contact on motor casing* | *Aligned with reflective tape on fan blade* |
+| ACS712 Current Sensor | DS18B20 Temperature Probe | IR Optical Tachometer |
+| :---: | :---: | :---: |
+| <img src="hardware_prototype/sensor_acs712_current.jpg" width="260"/> | <img src="hardware_prototype/sensor_ds18b20_temp.jpg" width="260"/> | <img src="hardware_prototype/sensor_ir_rpm.jpg" width="260"/> |
+| *In-series AC phase current sensing* | *Thermal contact on motor casing* | *Aligned with reflective tape on fan blade* |
 
 ### B. Local Human-Machine Interface (HMI)
 
@@ -79,15 +79,18 @@ MOTORX evaluates motor health every **1.0 second** using a hierarchical diagnost
 
 ### Diagnostic Decision Rules
 
-| Operational State | Diagnostic Condition | System Status | Local HMI Response | Physical Fault Injection Method |
+| Operational State | Diagnostic Condition | System Status | Local HMI Response | Validation / Detection Method |
 | :--- | :--- | :---: | :--- | :--- |
 | **`NORMAL`** | All parameters within nominal bounds | `NORMAL` | 🟢 Green LED ON | Unloaded healthy fan rotation |
 | **`WARNING`** | Any metric $\ge 85\%$ of threshold or `Health < 75%` | `WARNING` | 🟡 Yellow LED ON | Early mechanical/thermal stress |
 | **`UNBALANCE`** | $Vib_{Std} > 1.35\text{ m/s}^2$ (3 consecutive cycles) | `FAULT` | 🔴 Red LED + Buzzer | Asymmetric bolt & nut attached to blade |
 | **`OVERCURRENT`** | $Curr_{RMS} > 1.25\text{ A}$ while $RPM > 100$ | `FAULT` | 🔴 Red LED + Buzzer | External mechanical shaft loading |
 | **`OVERHEAT`** | Housing temperature $T_c > 50.0^\circ\text{C}$ | `FAULT` | 🔴 Red LED + Buzzer | Controlled external hot-air heating |
-| **`STALL`** | $RPM < 100$ **AND** $Curr_{RMS} \ge 1.50\text{ A}$ (3 cycles) | `FAULT` | 🔴 Red LED + Buzzer | Locked-rotor condition under power |
+| **`STALL`** | $RPM < 100$ **AND** $Curr_{RMS} \ge 1.50\text{ A}$ (3 cycles) | `FAULT` | 🔴 Red LED + Buzzer | Multi-sensor fusion rule (zero speed + locked-rotor current) |
 | **`STOPPED`** | $RPM < 100$ **AND** $Curr_{RMS} < 1.50\text{ A}$ | `NORMAL` | 🟢 Green LED (`STOPPED`) | Safe motor power-off state |
+
+> **Note on `STALL` vs. `STOPPED` Mathematical Discrimination:**  
+> To avoid physically locking the rotor shaft for extended periods—which risks permanent winding burnout—`STALL` is modeled analytically in firmware via **multi-sensor fusion**. When optical speed drops below $RPM_{\min}$ ($100\text{ RPM}$), the firmware evaluates current draw against $STALL\_CUR\_TH$ ($1.50\text{ A}$) across `stallCycles >= 3` consecutive windows: if $Curr_{RMS} < 1.50\text{ A}$, the motor is safely classified as **`STOPPED`**; if $Curr_{RMS} \ge 1.50\text{ A}$ persists for 3 cycles with zero rotation, a **`STALL`** fault is triggered immediately.
 
 ### Physical Fault Injection Setup
 
@@ -98,15 +101,15 @@ MOTORX evaluates motor health every **1.0 second** using a hierarchical diagnost
 
 ### Live OLED Telemetry & LED Validation Across States
 
-| `NORMAL` State (`Health: 100%`) | `WARNING` State (`Health: 25%`) | `UNBALANCE` Fault (`VIB: 16.07`) |
+| `STOPPED` State (Power Off) | `NORMAL` State (`Health: 100%`) | `WARNING` State (`Health: 25%`) |
 | :---: | :---: | :---: |
-| <img src="fault_states/state_normal_oled.jpg" width="260"/> | <img src="fault_states/state_warning_oled.jpg" width="260"/> | <img src="fault_states/state_unbalance_oled.jpg" width="260"/> |
-| *Green LED ON • Nominal parameters* | *Yellow LED ON • Early degradation alert* | *Red LED ON • High vibration dispersion* |
+| <img src="fault_states/state_stopped_oled.jpg" width="260"/> | <img src="fault_states/state_normal_oled.jpg" width="260"/> | <img src="fault_states/state_warning_oled.jpg" width="260"/> |
+| *Green LED ON • Zero RPM & idle current* | *Green LED ON • Nominal parameters* | *Yellow LED ON • Early degradation alert* |
 
-| `OVERCURRENT` Fault (`CUR: 1.35 A`) | `OVERHEAT` Fault (`TEMP: 73.62 °C`) |
-| :---: | :---: |
-| <img src="fault_states/state_overcurrent_oled.jpg" width="280"/> | <img src="fault_states/state_overheat_oled.jpg" width="280"/> |
-| *Red LED ON • Excessive phase current draw* | *Red LED ON • Critical casing temperature* |
+| `UNBALANCE` Fault (`VIB: 16.07`) | `OVERCURRENT` Fault (`CUR: 1.35 A`) | `OVERHEAT` Fault (`TEMP: 73.62 °C`) |
+| :---: | :---: | :---: |
+| <img src="fault_states/state_unbalance_oled.jpg" width="260"/> | <img src="fault_states/state_overcurrent_oled.jpg" width="260"/> | <img src="fault_states/state_overheat_oled.jpg" width="260"/> |
+| *Red LED ON • High vibration dispersion* | *Red LED ON • Excessive phase current draw* | *Red LED ON • Critical casing temperature* |
 
 ---
 
