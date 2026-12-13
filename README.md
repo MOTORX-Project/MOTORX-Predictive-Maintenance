@@ -37,7 +37,9 @@ Unlike reactive maintenance that waits for catastrophic failure, MOTORX continuo
 
 ### ▶️ Live Hardware Operation Video
 
-[![Watch Demo Video](https://img.shields.io/badge/Live%20Demo-Watch%20Hardware%20Video%20(MP4)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://github.com/MOTORX-Project/MOTORX-Predictive-Maintenance/blob/main/docs/Video%20Project%201/video%20of%20project%201.mp4)
+
+
+https://github.com/user-attachments/assets/d1bcff17-ddba-4a68-92b6-a8fdbd9b4bab
 
 
 
