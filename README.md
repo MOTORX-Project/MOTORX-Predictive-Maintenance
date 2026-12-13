@@ -12,7 +12,7 @@
 **An Edge-to-Cloud IoT & Machine Learning Predictive Maintenance Framework for Small & Home Appliance Induction Motors**  
 *Department of Communications and Electronics Engineering — Mansoura College Academy (2027)*
 
-[System Architecture](#-system-architecture) • [Hardware & Sensors](#-hardware--pin-configuration) • [6 Fault States](#-operational-states--fault-logic) • [Dataset](#-dataset-overview) • [Project 2 Roadmap](#-project-2-deployment-roadmap) • [Team](#-project-team--supervision)
+[System Architecture](#-system-architecture) • [Hardware & Sensors](#-hardware--pin-configuration) • [6 Fault States](#-operational-states--fault-logic) • [Dataset](#-dataset-overview) • [Project 2 Roadmap](#-project-2-deployment-roadmap) • [Team & Supervision](#-project-team--supervision)
 
 </div>
 
@@ -118,6 +118,12 @@ The repository is pre-structured for seamless transition from **Project 1** into
 
 - **Institution:** Mansoura College Academy — Department of Communications & Electronics Engineering
 - **Tracks:** Hardware & Embedded Systems • Data Collection & AI • IoT, Backend & Mobile Software
+
+### 🎓 Academic Supervision
+- **Supervisors:** Dr. Waleed Gaballah • Dr. Mai Shawkat
+- **Teaching Assistant:** Eng. Amira Mahmoud
+
+### 👨‍💻 Project Team Members
 
 | # | Team Member Name |
 | :---: | :--- |
