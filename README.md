@@ -52,6 +52,8 @@ The end-to-end architecture bridges **Project 1 (Edge Sensing, Signal Processing
 | **Speed Sensor** | IR Optical Tachometer | Shaft Speed (RPM) & Stall Detection | Hardware Interrupt | `GPIO 27` |
 | **Local Display** | SSD1306 0.96" OLED | Real-Time Telemetry & Health Bar | I2C Bus 1 | `SDA: 25`, `SCL: 13` |
 | **Alert Indicators** | Green / Yellow / Red LEDs + Buzzer | Local Visual & Acoustic Warnings | Digital PWM / GPIO | `18, 19, 15` & `GPIO 2` |
+> 📸 **Explore Full Hardware Prototype, Circuit Schematic, Wokwi Simulation & Live OLED Fault Tests:**  
+> 👉 [**Open `01_Firmware_ESP32` Hardware & Simulation Documentation**](01_Firmware_ESP32/)
 
 ---
 
